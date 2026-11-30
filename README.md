@@ -7,7 +7,7 @@
 * Первоначальная структура сайта
 * Целевая аудитория
 ### Дизайн
-Результаты работы дизайнера
+Результаты работы дизайнера  
 Макет сервиса - https://figma.com/design/ArpevoDVAh4qQLvDTUHfGi/Untitled?node-id=0-1&t=yklqWk46E6aBJaCs-1
 ### Документы
 Отчёты PO
@@ -44,7 +44,7 @@ git sparse-checkout init --cone
 git sparse-checkout set <путь/к/папке>  
 git checkout
 2. Через онлайн-сервис  
-Вставьте в [сервис](https://www.google.com/goto?url=CAESXQHEIkXXnNoiOlZ2bTF7zhdxm-JOG7-eIts6sN-5as4MfY5Ys-S8DCYnosOdHDAbWmUBsbNjBCDYULnD7F5pRrmeF6JBLvvOiGRsYtiBCsZE-YN-C0-OI7Z_QtogsQ) ссылку на папку frontend. Сервис упакует папку в zip-архив и начнёт скачивание
+Вставьте в [сервис](https://www.google.com/goto?url=CAESXQHEIkXXnNoiOlZ2bTF7zhdxm-JOG7-eIts6sN-5as4MfY5Ys-S8DCYnosOdHDAbWmUBsbNjBCDYULnD7F5pRrmeF6JBLvvOiGRsYtiBCsZE-YN-C0-OI7Z_QtogsQ) ссылку на папку frontend Сервис упакует папку в zip-архив и начнёт скачивание
 3. Скачать весь репозиторий архивом  
 Если вы иначе совсем не можете:  
 Откройте главную страницу репозитория
