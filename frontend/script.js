@@ -1,5 +1,52 @@
 document.addEventListener("DOMContentLoaded", function() {
-  
+
+  let db;
+  const dbName = "UniFlowDB";
+  const storeName = "registrations";
+
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(dbName, 1);
+
+      request.onupgradeneeded = function(event) {
+        const database = event.target.result;
+        if (!database.objectStoreNames.contains(storeName)) {
+          database.createObjectStore(storeName, { keyPath: "id" });
+        }
+      };
+
+      request.onsuccess = function(event) {
+        db = event.target.result;
+        resolve(db);
+      };
+
+      request.onerror = function(event) {
+        reject(event.target.error);
+      };
+    });
+  }
+
+  initDB()
+    .then(() => console.log("IndexedDB успешно подключена"))
+    .catch((error) => console.error("Ошибка IndexedDB:", error));
+
+  function saveRegistration(userData) {
+    return new Promise((resolve, reject) => {
+      if (!db) {
+          reject("База данных еще не готова. Подождите секунду.");
+          return;
+      }
+
+      const transaction = db.transaction([storeName], "readwrite");
+      const store = transaction.objectStore(storeName);
+      const request = store.add(userData);
+
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+
   const radioSolo = document.getElementById('radio-solo');
   const radioTeam = document.getElementById('radio-team');
   const teamFields = document.getElementById('team-fields');
@@ -29,9 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
       
       if (input.value.trim() === '') {
         input.classList.add('input-error');
-        if (errorSpan) {
-          errorSpan.classList.add('show');
-        }
+        if (errorSpan) errorSpan.classList.add('show');
         return false;
       } else {
         input.classList.remove('input-error');
@@ -56,17 +101,12 @@ document.addEventListener("DOMContentLoaded", function() {
       event.preventDefault();
       
       let isFormValid = true;
-
       const inputsToValidate = form.querySelectorAll('input[required]');
       inputsToValidate.forEach(input => {
-        if (!validateField(input)) {
-          isFormValid = false;
-        }
+        if (!validateField(input)) isFormValid = false;
       });
 
-      if (!isFormValid) {
-        return; 
-      }
+      if (!isFormValid) return; 
 
       const formData = new FormData(form);
       
@@ -84,37 +124,29 @@ document.addEventListener("DOMContentLoaded", function() {
         regDate: new Date().toLocaleDateString('ru-RU')
       };
 
-      try {
-        const savedData = localStorage.getItem('uniFlowRegistrations');
-        let registrations = savedData ? JSON.parse(savedData) : [];
+      saveRegistration(userData)
+        .then(() => {
+          customAlert.classList.add('show');
+          form.reset(); 
+          if (radioTeam.checked) toggleTeamFields(); 
 
-        registrations.push(userData);
-
-        localStorage.setItem('uniFlowRegistrations', JSON.stringify(registrations));
-
-        console.log("Данные успешно сохранены в JSON:", registrations);
-
-      } 
-      
-      catch(e) {
-        console.log("Ошибка при сохранении в localStorage", e);
-      }
-
-      customAlert.classList.add('show');
-      form.reset(); 
-      
-      if (radioTeam.checked) toggleTeamFields(); 
-
-      setTimeout(function() {
-        customAlert.classList.remove('show');
-      }, 3000);
+          setTimeout(function() {
+            customAlert.classList.remove('show');
+          }, 3000);
+        })
+        .catch((error) => {
+          console.error("Ошибка при записи в базу:", error);
+          alert("Не удалось сохранить заявку. Проверьте консоль.");
+        });
     });
   }
   
+
   const searchInput = document.getElementById('searchInput');
   const dateFilter = document.getElementById('dateFilter');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.card');
+  const noResults = document.getElementById('noResults');
 
   if (searchInput && dateFilter && filterBtns.length > 0) {
     let currentCategory = 'all';
@@ -122,6 +154,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function filterCards() {
       const searchText = searchInput.value.toLowerCase().trim();
       const selectedDate = dateFilter.value;
+      let visibleCardsCount = 0;
 
       cards.forEach(card => {
         const text = card.innerText.toLowerCase();
@@ -134,10 +167,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (matchesSearch && matchesDate && matchesCategory) {
           card.classList.remove('hidden');
+          visibleCardsCount++;
         } else {
           card.classList.add('hidden');
         }
       });
+
+      if (noResults) {
+        if (visibleCardsCount === 0) {
+          noResults.style.display = 'flex';
+        } else {
+          noResults.style.display = 'none';
+        }
+      }
     }
 
     searchInput.addEventListener('input', filterCards);
@@ -154,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
 });
+
 
 const NavMenu = document.getElementById('Naavmenu');
 const navMenu = document.getElementById('navMenu');
