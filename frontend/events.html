@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UniFlow</title>
     <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/events.css">
 </head>
 <body>
 
     <div class="wrapper">
+
         <div class="bg-star bg-star-left" aria-hidden="true">
             <svg viewBox="0 0 703 873" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g filter="url(#filter0_f_17_4)">
@@ -48,53 +49,81 @@
             </svg>
         </div>
 
+        <div class="bg-star bg-star-bottom" aria-hidden="true">
+            <svg viewBox="0 0 703 873" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g filter="url(#filter0_f_17_4_b)">
+                    <path d="M243.5 108L323.539 354.335L582.552 354.335L373.006 506.579L453.045 752.915L243.5 600.671L33.9546 752.915L113.994 506.579L-95.5516 354.335L163.461 354.335L243.5 108Z" fill="url(#paint0_radial_17_4_b)"/>
+                </g>
+                <defs>
+                    <filter id="filter0_f_17_4_b" x="-215.552" y="-12" width="918.103" height="884.915" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                        <feGaussianBlur stdDeviation="60" result="effect1_foregroundBlur_17_4"/>
+                    </filter>
+                    <radialGradient id="paint0_radial_17_4_b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(243.5 464.5) rotate(90) scale(356.5)">
+                        <stop stop-color="#6F9FFF" stop-opacity="0.6"/>
+                        <stop offset="1" stop-color="#1E2D4C" stop-opacity="0.5"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
         <header class="header">
-            <div class="logo">UniFlow</div>
-            <nav class="nav">
-                <a href="#" class="nav-link">Главная</a>
-                <a href="#" class="nav-link">Мероприятия</a>
-                <a href="#" class="nav-link">Как это работает</a>
-                <a href="#" class="nav-link">Поддержка</a>
-            </nav>
-            <a href="#" class="btn btn-small">Найти мероприятие</a>
+            <div class="header-inner">
+                <div class="logo">UniFlow</div>
+                
+                <button class="nav-menu" id="Naavmenu"> 
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav class="nav" id="navMenu">
+                    <a href="frontend/index.html" class="nav-link">Главная</a>
+                    <a href="events.html" class="nav-link">Мероприятия</a>
+                    <a href="#" class="nav-link">Как это работает</a>
+                    <a href="#" class="nav-link">Поддержка</a>
+                </nav>
+                <a href="events.html" class="btn btn-small">Найти мероприятие</a>
+            </div>
         </header>
 
         <main class="hero">
-            <p class="hero-top">ВСЕ ИВЕНТЫ КОЛЛЕДЖА В ОДНОМ МЕСТЕ</p>
-            <h1 class="hero-title">Найди свое мероприятие.</h1>
-            <h2 class="hero-subtitle">Запишись за пару кликов.</h2>
-            <p class="hero-desc">
-                Все хакатоны, мастер-классы и конференции для тебя в одной ленте.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#" class="btn btn-large">Найти мероприятие</a>
-                <a href="#" class="btn btn-outline">Как это работает</a>
-            </div>
-
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-num">120+</div>
-                    <div class="stat-text">мероприятий</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num">8500+</div>
-                    <div class="stat-text">участников</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num">20+</div>
-                    <div class="stat-text">городов</div>
-                </div>
-            </div>
+            <h1 class="hero-title">Мероприятия</h1>
+            <p class="hero-desc">Все хакатоны, мастер-классы и конференции для тебя в одной ленте.</p>
         </main>
 
-        <section class="events">
-            <div class="events-head">
-                <h3 class="events-title">Ближайший импульс</h3>
-                <a href="#" class="events-link">Все мероприятия</a>
+        <section class="filters">
+            <div class="filters-top">
+                <div class="search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Название, тема или навык">
+                </div>
+                <div class="filter-dropdown">
+                    <select id="dateFilter" class="date-select">
+                        <option value="all">Все даты</option>
+                        <option value="november">Ноябрь</option>
+                        <option value="february">Февраль</option>
+                        <option value="march">Март</option>
+                    </select>
+                    <svg class="filter-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
             </div>
+            <div class="filters-bottom">
+                <div class="filter-btn active" data-filter="all">Все</div>
+                <div class="filter-btn" data-filter="hackathon">Хакатоны</div>
+                <div class="filter-btn" data-filter="workshop">Воркшопы</div>
+                <div class="filter-btn" data-filter="conference">Конференции</div>
+            </div>
+        </section>
 
-            <div class="grid">
+        <section class="events">
+            <div class="grid" id="cardsContainer">
 
                 <svg style="display: none;">
                     <defs>
@@ -102,7 +131,7 @@
                     </defs>
                 </svg>
 
-                <div class="card blue">
+                <a href="registration.html" class="card blue" data-category="hackathon" data-date="november">
                     <div class="cover">
                         <svg class="cover-svg" viewBox="0 0 391 157" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <use href="#star-template" fill="url(#grad-blue)"/>
@@ -127,9 +156,9 @@
                         <div class="status">Регистрация открыта</div>
                         <div class="price">Бесплатно</div>
                     </div>
-                </div>
+                </a>
 
-                <div class="card pink">
+                <a href="registration.html" class="card pink" data-category="workshop" data-date="february">
                     <div class="cover">
                         <svg class="cover-svg" viewBox="0 0 391 157" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <use href="#star-template" fill="url(#grad-pink)"/>
@@ -154,9 +183,9 @@
                         <div class="status">Регистрация открыта</div>
                         <div class="price">Бесплатно</div>
                     </div>
-                </div>
+                </a>
 
-                <div class="card purple">
+                <a href="registration.html" class="card purple" data-category="conference" data-date="march">
                     <div class="cover">
                         <svg class="cover-svg" viewBox="0 0 391 157" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <use href="#star-template" fill="url(#grad-purple)"/>
@@ -181,9 +210,17 @@
                         <div class="status">Регистрация открыта</div>
                         <div class="price">Бесплатно</div>
                     </div>
+                </a>
+
+                <div id="noResults" class="no-results" style="display: none;">
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить параметры поиска или выбрать другую категорию.</p>
                 </div>
+
             </div>
         </section>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
